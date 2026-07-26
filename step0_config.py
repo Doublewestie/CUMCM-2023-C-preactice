@@ -10,8 +10,8 @@ from pathlib import Path
 # ========================================
 # 1. 路径自动检测 (解决硬编码绝对路径)
 # ========================================
-BASE_DIR = Path(__file__).resolve().parent.parent  # 23数模国赛C/
-DATA_DIR = BASE_DIR / '2@Q@dFHtlmYSo'
+BASE_DIR = Path(__file__).resolve().parent  # Code/ (git root)
+DATA_DIR = BASE_DIR.parent / 'C题'
 OUT_DIR  = BASE_DIR / 'output'
 FIG_DIR  = BASE_DIR / 'figures'
 ANSWER_DIR = BASE_DIR / 'Answer'

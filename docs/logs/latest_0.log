@@ -1,0 +1,18 @@
+2026-07-16 项目启动与文档体系初始化
+
+15:00 项目文档体系按 agent-memory 规范初始化完毕
+15:00 创建 PLAN.md, 分 5 个 Stage (0-4)
+15:00 创建 CONSTITUTION.md: D-6 + M-9 + C-7 + P-5 项约束
+15:00 创建 INDEX.md: 26 代码文件全映射 (含论文公式→代码位置)
+15:00 创建 migration_prompt.md: 5 步标准结构
+15:00 创建 sum_1: 完整题目分析 + 建模方案 + 模型选择对比 + 待细化推导
+15:00 创建 spec: CUMCM 2023 C题 数学模型设计方案
+15:00 状态: planning → Step 0 (代码框架准备阶段)
+16:00 重写 spec v2: 补充完整变量定义表、假设条件(每问5条)、分步公式推导、Mermaid流程图
+16:00 创建 Reference/docs/Phase1 三文件: paper_code_summary + reference_analysis + guidance
+16:00 创建 Reference/docs/Phase2 三文件: 13公式→代码映射, 工具变量选择论证, 接口约束
+16:00 创建 Reference/docs/Phase3 三文件: SA收敛性论证, 选品频率统计, 决策树规则提取
+16:00 创建 Reference/docs/Phase4 三文件: SCM因果DAG, Shapley数据价值, 消融实验7项计划
+16:00 Git: 两次提交, 全部文档就绪
+17:00 创建 PLAN_details.md: 完整数学模型详细实施方案 (含 SNN设计 + Q1-Q4 变量/假设/公式/流程图 + 特征金字塔 + 文件清单 + 依赖图)
+17:00 文档覆盖: 30 变量定义表 + 26 核心公式 + 8 张 Mermaid 流程图 + 7 消融实验 + 全局参数表

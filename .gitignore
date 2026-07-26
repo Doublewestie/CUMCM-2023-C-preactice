@@ -216,3 +216,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CUMCM 2023 C project-specific
+data/raw/
+data/processed/
+output/
+figures/
+Answer/
+.vscode/
+.idea/
+
+# Allow work logs (agent-memory docs/logs/)
+!docs/logs/*.log

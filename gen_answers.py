@@ -183,4 +183,4 @@ with open(os.path.join(ANSWER_DIR, 'Q3_有限空间选品方案.txt'), 'w', enco
     q3_final.to_csv(os.path.join(ANSWER_DIR, 'Q3_选品清单.csv'), index=False, encoding='utf-8-sig')
 
 print('Q3 done')
-print(f'All answers written to {ANSWER}')
+print(f'All answers written to {ANSWER_DIR}')
