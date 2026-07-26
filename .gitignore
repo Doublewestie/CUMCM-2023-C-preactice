@@ -228,3 +228,6 @@ Answer/
 
 # Allow work logs (agent-memory docs/logs/)
 !docs/logs/*.log
+
+# Reference — agent-facing (track docs/ and sums/, exclude code/)
+Reference/code/

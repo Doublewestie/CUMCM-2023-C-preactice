@@ -1,0 +1,60 @@
+2026-07-26 代码手代码集成 + 整理收尾
+
+=== 发现队友代码 ===
+19:00 收到消息：队友 waanna 已推送大量代码到 GitHub
+19:05 git fetch origin → 发现 origin/main 有 1 个新提交 (7c6830f, 36文件/6646行)
+      发现分叉历史：本地 main (4文档提交) 与远程 main (1代码提交) 基于同一 Initial commit
+19:10 对比差异：队友删除了所有文档（PLAN.md/specs/logs等），添加了36个 .py 文件
+      确认采用方案A：git branch docs-backup → git reset --hard origin/main
+
+=== 代码审查 ===
+19:15 审查 step0_config.py → 发现数据路径 DATA_DIR = '2@Q@dFHtlmYSo' 不存在
+      修复：改为 BASE_DIR.parent / 'C题'
+19:20 审查核心架构：
+      - 无 TimesFM（替换为5种冷启动策略）
+      - 无 SNN 门控（替换为 RF 元学习器 + 手写融合公式）
+      - HBM 为经验贝叶斯收缩（非 MCMC）
+      - DML 弹性为 RidgeCV + Huber（非完整 DML）
+19:30 审查 run_all.py 全流程 → 确认 30 步骤执行顺序
+
+=== 测试验证 ===
+19:35 测试 step0_preprocess.py → 通过（251品, 878,503笔, 5冷启动品）
+19:40 测试 step2.0_feature_engineering.py → 通过（198品, 102,827条, 29维）
+19:45 测试 step2.1_lightgbm_forecast.py → 通过（175品, 5250元特征, joblib wmic warning 无害）
+19:50 测试 step2.2_hbm_forecast.py → 通过（246品, 230热门 λ>0.9）
+19:55 测试 step2.3_rf_metalearner.py → 通过（RF Meta MAE=2.046, +37.1% vs uniform）
+20:00 测试 step2.4_elasticity.py → 通过（6品类 RidgeCV 弹性估计）
+20:05 测试 step2.5_optimization.py → 通过（7日总利润=8,712元）
+      测试 step3.1_sa_search.py → 报错（缺少 q3_candidates.csv）
+      修复：先运行 step3.0_penalty_matrix.py
+      重新测试 → 通过（33品, 利润638元, CV=1.0%）
+20:10 测试 step4.0_suggestions.py → 报错（缺少 q1_stl_result.csv）
+      修复：先运行 step1.1_stl_decompose.py
+      重新测试 → 通过（3条量化建议）
+20:15 测试 step5_ablation_full.py → 通过（8个消融实验全部完成）
+      测试 gen_answers.py → 报错（ANSWER 未定义）
+      修复：ANSWER → ANSWER_DIR
+      重新测试 → 通过（Q1/Q2/Q3 答案文件生成）
+20:20 测试 paper_figures.py → 通过（29张论文图表生成）
+20:25 测试剩余 Q1 可视化（step1.3/1.4/1.5）→ 通过
+20:27 测试 P2 辅助验证脚本（baseline_proof, validation_dml, final_comparison）→ 通过
+
+=== 目录扁平化 ===
+20:40 分析嵌套结构 Code/Code/ → 目标 Code/ 根目录
+      风险评估：仅需修改 step0_config.py:13 parent.parent→parent
+20:45 执行 git mv 批量移动 36 文件
+      删除残留 __pycache__ 和空 Code/ 目录
+20:48 全流程验证 run_all.py → 30/30 OK, 3分9秒
+
+=== 文档恢复 ===
+20:50 从 docs-backup 分支恢复：PLAN.md, PLAN_details.md, docs/ 子目录
+      更新 PLAN.md 标记当前实现状态
+      合并 .gitignore（添加 CUMCM 专属规则 + output/figures/Answer 排除）
+20:52 Commit: refactor(code): 扁平化目录结构, 恢复项目文档, 修复配置路径
+      Push to origin/main ✅
+
+=== Reference 迁移 ===
+21:05 将外层 Reference/ 迁移入 git root
+      更新 .gitignore 添加 Reference/code/ 排除规则
+21:10 创建 docs/sums/sum_2（代码手完整实现方案）和 sum_3（整理工作记录）
+      更新 migration_prompt.md, INDEX.md, CONSTITUTION.md
